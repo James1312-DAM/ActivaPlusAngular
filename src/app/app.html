@@ -1,4 +1,7 @@
-<div class="container mt-4">
-  <h1 class="text-primary">ActivaPlus</h1>
-  <button class="btn btn-success">Botón de prueba</button>
+<div class="d-flex flex-column min-vh-100"><!--Libreria propia de bootstrap para tratar css-->
+  <app-navbar></app-navbar>
+  <main class="container my-4 flex-grow-1"> <!--Estira el main para que el footer se quede abajo-->
+    <router-outlet></router-outlet>
+  </main>
+  <app-footer></app-footer>
 </div>
