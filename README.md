@@ -1,59 +1,56 @@
-# Activaplus
+# ActivaPlus · Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Frontend de **ActivaPlus**, una aplicación web para gestionar actividades y las inscripciones de los usuarios en ellas.
 
-## Development server
+- Los **visitantes** pueden consultar las actividades disponibles y las noticias, y registrarse.
+- Los **usuarios** pueden solicitar su inscripción en actividades, consultar o cancelar sus solicitudes, dejar un comentario cuando la actividad ha finalizado y gestionar su perfil.
+- Los **administradores** gestionan las actividades y las noticias, aprueban o rechazan solicitudes, revisan los comentarios y consultan los usuarios.
 
-To start a local development server, run:
+El backend está hecho con Spring Boot: https://github.com/aguilarcb05-collab/ProyectoPspJavaSprBot
 
-```bash
+## Cómo arrancar el proyecto
+
+Necesitas **Node 22 o superior** y el **Angular CLI**:
+
+```
+npm install -g @angular/cli
+```
+
+Después:
+
+```
+git clone https://github.com/James1312-DAM/ActivaPlusAngular.git
+cd ActivaPlusAngular
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación queda en http://localhost:4200.
 
-## Code scaffolding
+Para que funcione, el backend tiene que estar arrancado en http://localhost:8080.
+Al arrancar crea un administrador inicial: usuario `admin` y contraseña `admin`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Si la URL del backend cambia, se modifica solo en `src/app/api-url.ts`.
 
-```bash
-ng generate component component-name
-```
+## Estructura
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La organización de carpetas es la del proyecto de ejemplo del profe:
 
-```bash
-ng generate --help
-```
+| Carpeta | Contenido |
+|---|---|
+| `src/app` | configuración, rutas, interceptores y guards |
+| `src/entity` | clases que reflejan las entidades del backend |
+| `src/service` | llamadas HTTP al backend |
+| `src/paginas` | una carpeta por pantalla |
+| `src/recursos` | navbar y footer |
 
-## Building
+Si `entity`, `paginas` o `recursos` no existen al clonar, créalas dentro de `src`: Git no guarda carpetas vacías.
 
-To build the project run:
+## Tecnologías
 
-```bash
-ng build
-```
+Angular 22, Bootstrap 5 y Bootstrap Icons.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Forma de trabajar
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Cada persona trabaja en su propia rama (`RamaNombre`) y entra a `main` con una Pull Request.
+- Antes de empezar, `git pull origin main` para tener lo último.
