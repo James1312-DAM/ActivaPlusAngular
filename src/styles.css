@@ -1,1 +1,48 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+/* Fondo de la página */
+:root {
+  --bs-body-bg: #f4f7f9;
+}
+
+body {
+  background-color: #e9eef2 !important;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5 {
+  font-family: 'Poppins', sans-serif;
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+h1, h2 {
+  letter-spacing: -0.5px;
+  margin-bottom: 1.2rem;
+}
+
+/* Tarjetas */
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.card-header:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+/* Efecto al pasar el ratón (solo las que lleven esta clase) */
+.tarjeta-hover {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tarjeta-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 .75rem 1.5rem rgba(44, 62, 80, .15) !important;
+}
+
+/* Botones un poco más redondeados */
+.btn {
+  border-radius: 8px;
+}

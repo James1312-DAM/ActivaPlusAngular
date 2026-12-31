@@ -1,1 +1,39 @@
-<p>actividad-detalle works!</p>
+@if (mensajeOk) {
+  <div class="alert alert-success">{{ mensajeOk }}</div>
+}
+@if (mensajeError) {
+  <div class="alert alert-danger">{{ mensajeError }}</div>
+}
+
+@if (actividad; as a) {
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <h2 class="card-title">{{ a.nombre }}</h2>
+        <span class="badge"
+          [class.text-bg-success]="a.estadoActividad == 'ABIERTA'"
+          [class.text-bg-danger]="a.estadoActividad == 'CERRADA'"
+          [class.text-bg-primary]="a.estadoActividad == 'FINALIZADA'">
+          {{ a.estadoActividad }}
+        </span>
+      </div>
+      <p class="card-text">{{ a.descripcion }}</p>
+      <ul class="list-unstyled">
+        <li><i class="bi bi-calendar-event"></i> {{ a.fecha | date:'dd/MM/yyyy' }}</li>
+        <li><i class="bi bi-clock"></i> {{ a.horaInicio | date:'HH:mm' }} - {{ a.horaFinalizacion | date:'HH:mm' }}</li>
+        <li><i class="bi bi-geo-alt"></i> {{ a.ubicacion }}</li>
+        <li><i class="bi bi-people"></i> Máximo {{ a.maximosParticipantes }} participantes</li>
+      </ul>
+    </div>
+    <div class="card-footer bg-transparent">
+      @if (sesion.esUsuario() && a.estadoActividad == 'ABIERTA') {
+        <button class="btn btn-success" (click)="solicitar()">Solicitar inscripción</button>
+      } @else if (sesion.esUsuario()) {
+        <span class="text-muted">Esta actividad ya no admite inscripciones.</span>
+      } @else if (!sesion.estaLogueado()) {
+        <a class="btn btn-outline-primary" routerLink="/login">Inicia sesión para inscribirte</a>
+      }
+      <a class="btn btn-link" routerLink="/actividades">Volver</a>
+    </div>
+  </div>
+}

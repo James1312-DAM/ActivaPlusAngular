@@ -13,6 +13,7 @@ import { AdminSolicitudes } from '../paginas/admin-solicitudes/admin-solicitudes
 import { AdminComentarios } from '../paginas/admin-comentarios/admin-comentarios';
 import { AdminNoticias } from '../paginas/admin-noticias/admin-noticias';
 import { AdminUsuarios } from '../paginas/admin-usuarios/admin-usuarios';
+import { Terminos } from '../paginas/terminos/terminos';
 
 export const routes: Routes = [
     // Ruta vacía como el inicio
@@ -25,6 +26,7 @@ export const routes: Routes = [
     { path: 'actividades/:id', component: ActividadDetalle },
     { path: 'noticias', component: Noticias },
     { path: 'noticias/:id', component: NoticiaDetalle },
+    { path: 'terminos', component: Terminos },
 
     // Usuario
     { path: 'perfil', component: Perfil },

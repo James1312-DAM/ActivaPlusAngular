@@ -1,1 +1,25 @@
-<p>actividades works!</p>
+<h2 class="mb-4">Actividades disponibles</h2>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  @for (a of actividades; track a.id) {
+    <div class="col">
+      <div class="card h-100 shadow-sm tarjeta-hover">
+        <div class="card-body">
+          <h5 class="card-title">{{ a.nombre }}</h5>
+          <p class="card-text text-muted">{{ a.descripcion }}</p>
+          <ul class="list-unstyled small mb-0">
+            <li><i class="bi bi-calendar-event"></i> {{ a.fecha | date:'dd/MM/yyyy' }}</li>
+            <li><i class="bi bi-clock"></i> {{ a.horaInicio | date:'HH:mm' }} - {{ a.horaFinalizacion | date:'HH:mm' }}</li>
+            <li><i class="bi bi-geo-alt"></i> {{ a.ubicacion }}</li>
+            <li><i class="bi bi-people"></i> Máximo {{ a.maximosParticipantes }} participantes</li>
+          </ul>
+        </div>
+        <div class="card-footer bg-transparent">
+          <a class="btn btn-primary btn-sm" [routerLink]="['/actividades', a.id]">Ver detalle</a>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <p>No hay actividades disponibles.</p>
+  }
+</div>
