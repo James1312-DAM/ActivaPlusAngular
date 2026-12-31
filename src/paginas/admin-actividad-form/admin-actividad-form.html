@@ -1,1 +1,106 @@
-<p>admin-actividad-form works!</p>
+@if (!sesion.esAdmin()) {
+  <div class="alert alert-warning">Solo el administrador puede ver esta pantalla.</div>
+} @else {
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="bi" [class.bi-plus-circle]="!id" [class.bi-pencil-square]="id"></i>
+            {{ id ? 'Editar actividad' : 'Nueva actividad' }}
+          </h4>
+        </div>
+
+        <div class="card-body p-4">
+
+          @if (mensajeError) {
+            <div class="alert alert-danger">{{ mensajeError }}</div>
+          }
+
+          <form [formGroup]="actividadForm" (ngSubmit)="guardar()">
+
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" formControlName="nombre"
+                [class.is-invalid]="actividadForm.controls.nombre.invalid && actividadForm.controls.nombre.touched">
+              <div class="invalid-feedback">El nombre es obligatorio.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" rows="3" formControlName="descripcion"
+                [class.is-invalid]="actividadForm.controls.descripcion.invalid && actividadForm.controls.descripcion.touched"></textarea>
+              <div class="invalid-feedback">La descripción es obligatoria.</div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Fecha</label>
+                <input type="date" class="form-control" formControlName="fecha"
+                  [class.is-invalid]="actividadForm.controls.fecha.invalid && actividadForm.controls.fecha.touched">
+                <div class="invalid-feedback">La fecha es obligatoria.</div>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Hora de inicio</label>
+                <input type="time" class="form-control" formControlName="horaInicio"
+                  [class.is-invalid]="actividadForm.controls.horaInicio.invalid && actividadForm.controls.horaInicio.touched">
+                <div class="invalid-feedback">La hora de inicio es obligatoria.</div>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Hora de finalización</label>
+                <input type="time" class="form-control" formControlName="horaFinalizacion"
+                  [class.is-invalid]="actividadForm.controls.horaFinalizacion.invalid && actividadForm.controls.horaFinalizacion.touched">
+                <div class="invalid-feedback">La hora de finalización es obligatoria.</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-8 mb-3">
+                <label class="form-label">Ubicación</label>
+                <input type="text" class="form-control" formControlName="ubicacion"
+                  [class.is-invalid]="actividadForm.controls.ubicacion.invalid && actividadForm.controls.ubicacion.touched">
+                <div class="invalid-feedback">La ubicación es obligatoria.</div>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Máx. participantes</label>
+                <input type="number" min="1" class="form-control" formControlName="maximosParticipantes"
+                  [class.is-invalid]="actividadForm.controls.maximosParticipantes.invalid && actividadForm.controls.maximosParticipantes.touched">
+                <div class="invalid-feedback">Mínimo 1 participante.</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">
+                Estado
+                <span class="badge ms-2"
+                  [class.text-bg-success]="actividadForm.controls.estadoActividad.value == 'ABIERTA'"
+                  [class.text-bg-danger]="actividadForm.controls.estadoActividad.value == 'CERRADA'"
+                  [class.text-bg-primary]="actividadForm.controls.estadoActividad.value == 'FINALIZADA'">
+                  {{ actividadForm.controls.estadoActividad.value }}
+                </span>
+              </label>
+              <select class="form-select" formControlName="estadoActividad">
+                <option value="ABIERTA">ABIERTA</option>
+                <option value="CERRADA">CERRADA</option>
+                <option value="FINALIZADA">FINALIZADA</option>
+              </select>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <a class="btn btn-outline-secondary me-2" routerLink="/admin/actividades">Cancelar</a>
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-lg"></i> Guardar
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+}
